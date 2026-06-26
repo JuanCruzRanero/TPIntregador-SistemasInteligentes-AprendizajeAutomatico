@@ -17,9 +17,7 @@ git clone link_del_repo
 
 cd carpetaDelProyecto
 
-3. Crear un archivo .env en la carpeta principal del proyectp y pegar lo indicado por correo (la API_KEY)
-
-4. Configurar el Backend (Python)
+3. Configurar el Backend (Python)
 - En una terminal nueva (Terminal 1, de ahora en más), crear y activar el entorno virtual, y luego instalar las dependencias. Todo esto debe hacerse con los siguientes comandos:
 
 python -m venv entorno_tp
@@ -30,7 +28,7 @@ python -m venv entorno_tp
 
 pip install fastapi uvicorn groq edge-tts python-dotenv pydantic langchain-core langchain-groq langgraph
 
-5. Configurar el Frontend (React + Vite)
+4. Configurar el Frontend (React + Vite)
 - En una nueva terminal (Terminal 2, de acá en más), instalar las dependencias visuales de la interfaz de React con los siguientes comandos:
 
 cd frontend-simulador
@@ -39,7 +37,7 @@ npm install
 
 npm install axios
 
-6. Levantar los Servicios en Simultáneo
+5. Levantar los Servicios en Simultáneo
 - Para iniciar el simulador, se necesitan las dos terminales corriendo al mismo tiempo.
 
 Terminal 1 (Backend) -> (entorno_tp)> uvicorn main:app --reload
@@ -50,7 +48,7 @@ Terminal 2 (Frontend) -> npm run dev
 
 Vite iniciará la web. Presionar Ctrl + Clic sobre el enlace local que aparece en consola (normalmente http://localhost:5173).
 
-7. Apagar los servicios para su finalización
+6. Apagar los servicios para su finalización
 
 Para liberar los puertos correctamente al finalizar:
 
