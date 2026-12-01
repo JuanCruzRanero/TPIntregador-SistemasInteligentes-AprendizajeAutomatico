@@ -78,3 +78,50 @@ En conclusión, te felicito por tu excelente desempeño en esta entrevista. Espe
 
 "Quiero expresar mi agradecimiento por haber participado en esta entrevista. Me alegra haber tenido la oportunidad de evaluar tus habilidades y conocimientos en el área de redes. Aunque no hay puesto disponible en este momento, te recomiendo que sigas desarrollando tus habilidades y que continues buscando oportunidades en el campo de la tecnología. ¡Buena suerte en tus futuras aventuras profesionales!"
 =========================================
+
+=========================================
+ÁREA EVALUADA: Redes | NIVEL: Junior
+DEVOLUCIÓN DEL EXAMINADOR:
+Durante la entrevista se planteó una pregunta sobre las diferencias fundamentales entre TCP y UDP, enfocándose en sus mecanismos de control de errores, de flujo, en ejemplos de aplicaciones y en el uso de números de puerto. El candidato no pudo proporcionar ninguna respuesta a esa pregunta ni a las subpreguntas relacionadas.  
+
+**Puntos evaluados:**
+
+- **Respuesta a la pregunta principal:** No se obtuvo respuesta alguna.  
+- **Conocimientos de protocolos de transporte:** No se pudo evaluar, ya que el candidato no ofreció información sobre TCP o UDP.  
+- **Comprensión de conceptos básicos:** No se pudo determinar, pues no se presentó ninguna explicación de los mecanismos de control de errores, de flujo o de numeración de puertos.  
+
+**Áreas a repasar:**
+
+1. **Fundamentos de TCP y UDP** – Confiabilidad, orden, control de flujo y errores.  
+2. **Aplicaciones típicas** – Ejemplos concretos donde cada protocolo es preferido y la justificación de esa elección.  
+3. **Números de puerto** – Cómo la capa de transporte utiliza los puertos para dirigir el tráfico a la aplicación correcta.  
+
+**Nota final:** 1  
+
+Esta puntuación refleja la ausencia de respuestas técnicas a las preguntas planteadas.  
+
+Agradecemos su participación y le deseamos éxito en sus futuras entrevistas.  
+El proceso de selección ha concluido.
+=========================================
+
+=========================================
+ÁREA EVALUADA: Base de Datos | NIVEL: Junior
+DEVOLUCIÓN DEL EXAMINADOR:
+**Feedback Final – Área de Base de Datos**
+
+**Puntos fuertes:**  
+- Reconociste correctamente los nombres de las primeras tres formas normales (1FN, 2FN y 3FN).  
+- Mencionaste la existencia de la 4FN, lo cual indica que tienes una visión general de la jerarquía de normalización.
+
+**Áreas de mejora:**  
+- **Definición precisa:** Necesitas describir qué exige cada forma normal (por ejemplo, 1FN exige que cada columna contenga valores atómicos y que no haya grupos repetitivos).  
+- **Ejemplos concretos:** Sería útil presentar una tabla real que viole cada forma normal y explicar por qué.  
+- **Solución de problemas:** Debes indicar cómo transformar la tabla para cumplir con la forma normal correspondiente (por ejemplo, dividir una columna con valores múltiples en una tabla separada).  
+- **Profundidad conceptual:** Explicar la relación entre dependencias funcionales, claves primarias y cómo estas afectan la normalización.
+
+**Nota final:** 2  
+Esta puntuación refleja que identificaste los nombres de las formas normales, pero faltó la explicación detallada y los ejemplos prácticos que se esperaban en la entrevista.
+
+Agradecemos tu participación en el proceso de selección y te deseamos éxito en tus futuros proyectos.  
+¡Hasta luego!
+=========================================
