@@ -1,13 +1,17 @@
-from typing import Annotated, TypedDict
-from langchain_groq import ChatGroq
-from langchain_core.messages import SystemMessage
-from langgraph.graph import StateGraph, START, END
-from langgraph.graph.message import add_messages
 import os
+from typing import Annotated, TypedDict
 from dotenv import load_dotenv
+from langchain_core.messages import SystemMessage
+from langchain_groq import ChatGroq
+from langgraph.graph import END, START, StateGraph
+from langgraph.graph.message import add_messages
 from rag import buscar_contexto_rag
 
 load_dotenv()
+
+SEPARADOR_BLOQUE = "========================================="
+MAX_SESIONES_POR_AREA = 2
+MAX_CHARS_MEMORIA = 1800
 
 
 class EstadoEntrevista(TypedDict):
@@ -20,23 +24,53 @@ class EstadoEntrevista(TypedDict):
 llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.5)
 
 
+def _cargar_memoria_area(ruta_archivo: str, area_actual: str, max_sesiones: int = MAX_SESIONES_POR_AREA) -> str:
+    if not os.path.exists(ruta_archivo):
+        return "No hay registros de entrevistas previas. Esta es la primera sesión del candidato."
+
+    with open(ruta_archivo, "r", encoding="utf-8") as f:
+        contenido = f.read()
+
+    bloques_crudos = [b.strip() for b in contenido.split(SEPARADOR_BLOQUE) if b.strip()]
+    area_norm = area_actual.strip().lower()
+
+    bloques_area = []
+    for bloque in bloques_crudos:
+        primera_linea = bloque.splitlines()[0].lower() if bloque.splitlines() else ""
+        if f"área evaluada: {area_norm}" in primera_linea or f"area evaluada: {area_norm}" in primera_linea:
+            bloques_area.append(bloque)
+
+    if not bloques_area:
+        return f"No hay entrevistas previas registradas para el área '{area_actual}'."
+
+    ultimos_bloques = bloques_area[-max_sesiones:]
+    texto_formateado = "\n\n".join(
+        f"{SEPARADOR_BLOQUE}\n{b}\n{SEPARADOR_BLOQUE}" for b in ultimos_bloques
+    )
+
+    if len(texto_formateado) > MAX_CHARS_MEMORIA:
+        texto_formateado = texto_formateado[-MAX_CHARS_MEMORIA:]
+
+    return texto_formateado
+
+
+def _guardar_cierre_entrevista(ruta_archivo: str, area: str, nivel: str, devolucion: str) -> None:
+    bloque = (
+        f"\n{SEPARADOR_BLOQUE}\n"
+        f"ÁREA EVALUADA: {area} | NIVEL: {nivel}\n"
+        f"DEVOLUCIÓN DEL EXAMINADOR:\n{devolucion.strip()}\n"
+        f"{SEPARADOR_BLOQUE}\n"
+    )
+    with open(ruta_archivo, "a", encoding="utf-8") as f:
+        f.write(bloque)
+
+
 def nodo_entrevistador(state: EstadoEntrevista):
     area_elegida = state.get("area", "Redes Informáticas")
+    nivel = state.get("nivel_dificultad", "Trainee")
     archivo_memoria = "memoria_entrevistas.txt"
 
-    # Leer progreso de sesiones anteriores acotado para no saturar TPM en Groq
-    if os.path.exists(archivo_memoria):
-        with open(archivo_memoria, "r", encoding="utf-8") as f:
-            historial_completo = f.read()
-            historial_largo_plazo = (
-                historial_completo[-1500:]
-                if len(historial_completo) > 1500
-                else historial_completo
-            )
-    else:
-        historial_largo_plazo = (
-            "No hay registros de entrevistas previas. Esta es la primera sesión del candidato."
-        )
+    historial_largo_plazo = _cargar_memoria_area(archivo_memoria, area_elegida)
 
     # Tomo el último mensaje del usuario (si existe) para consultar el RAG
     ultimo_mensaje_usuario = ""
@@ -68,7 +102,6 @@ def nodo_entrevistador(state: EstadoEntrevista):
 4. PROHIBICIÓN ABSOLUTA: Tienes terminantemente prohibido usar signos de interrogación (?) en tu respuesta. NUNCA le preguntes al candidato qué opina de la nota, ni le ofrezcas continuar. Esto es un monólogo final de cierre.
         """
     else:
-        nivel = state.get("nivel_dificultad", "Trainee")
         if nivel == "Senior":
             regla_dificultad = "EXIGENCIA SENIOR: Planteá escenarios complejos de arquitectura, problemas en producción, optimización profunda y cuellos de botella. PROHIBIDO hacer preguntas teóricas básicas de manual."
         elif nivel == "Semi-Senior":
@@ -81,11 +114,11 @@ def nodo_entrevistador(state: EstadoEntrevista):
         instrucciones = f"""Sos un entrevistador técnico experimentado y extremadamente estricto. 
         Hoy te toca evaluar a un candidato EXCLUSIVAMENTE para el área de: {area_elegida}.
         
-        HISTORIAL DE EXÁMENES PASADOS DEL CANDIDATO:
+        HISTORIAL DE EXÁMENES PASADOS DEL CANDIDATO EN ESTA ÁREA:
         {historial_largo_plazo}
         {bloque_rag}
         REGLA DE EVOLUCIÓN (AVANCES ENTRE SESIONES):
-        Analizá el historial de exámenes pasados. Si ves que el candidato cometió errores en un tema anteriormente, volvé a preguntarle sobre ese concepto (recordándole que falló en eso en entrevistas pasadas) en esta sesión para evaluar si estudió y progresó. Nunca repitas exactamente las mismas preguntas de las sesiones anteriores. NUNCA menciones la nota que le diste en entrevistas pasadas. Solo preguntale sobre los conceptos que falló en el pasado y evaluá si mejoró. No des respuestas sobre respuestas pasadas, a lo sumo mencioná el concepto para recordarle que falló en eso antes.
+        Analizá el historial de exámenes pasados de esta misma área. Si ves que el candidato cometió errores en un tema anteriormente, volvé a preguntarle sobre ese concepto (recordándole que falló en eso en entrevistas pasadas) en esta sesión para evaluar si estudió y progresó. Nunca repitas exactamente las mismas preguntas de las sesiones anteriores. NUNCA menciones la nota que le diste en entrevistas pasadas. Solo preguntale sobre los conceptos que falló en el pasado y evaluá si mejoró. No des respuestas sobre respuestas pasadas, a lo sumo mencioná el concepto para recordarle que falló en eso antes.
 
         ENFOQUE TEMÁTICO:
 - Si el área es "Redes", enfócate en el modelo OSI, TCP/IP, ruteo, DNS, etc.
@@ -109,11 +142,7 @@ def nodo_entrevistador(state: EstadoEntrevista):
     respuesta = llm.invoke(mensajes_para_llm)
 
     if state.get("es_ultimo_turno", False):
-        with open(archivo_memoria, "a", encoding="utf-8") as f:
-            f.write("\n=========================================\n")
-            f.write(f"ÁREA EVALUADA: {area_elegida} | NIVEL: {state.get('nivel_dificultad', 'Trainee')}\n")
-            f.write(f"DEVOLUCIÓN DEL EXAMINADOR:\n{respuesta.content}\n")
-            f.write("=========================================\n")
+        _guardar_cierre_entrevista(archivo_memoria, area_elegida, nivel, respuesta.content)
 
     return {"mensajes": [respuesta]}
 

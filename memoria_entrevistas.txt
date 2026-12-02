@@ -125,3 +125,27 @@ Esta puntuación refleja que identificaste los nombres de las formas normales, p
 Agradecemos tu participación en el proceso de selección y te deseamos éxito en tus futuros proyectos.  
 ¡Hasta luego!
 =========================================
+
+=========================================
+ÁREA EVALUADA: Redes | NIVEL: Trainee
+DEVOLUCIÓN DEL EXAMINADOR:
+El candidato no respondió a las preguntas planteadas sobre TCP/UDP ni sobre los mecanismos de control de flujo y congestión de TCP.  
+En la evaluación técnica, el desempeño se considera insuficiente, ya que no se demostró conocimiento sobre los conceptos fundamentales de los protocolos de transporte ni sobre los mecanismos de control de flujo y congestión que garantizan la confiabilidad y eficiencia de la transmisión de datos.  
+
+**Conceptos a repasar:**
+
+1. **Diferencias entre TCP y UDP**  
+   - Confiabilidad y orden de entrega (TCP garantiza, UDP no).  
+   - Control de flujo y errores (TCP con ventanas deslizantes y retransmisiones; UDP sin control).  
+   - Uso de puertos y ejemplos de aplicaciones (HTTP/HTTPS, SMTP, FTP vs. DNS, VoIP, streaming).  
+
+2. **Mecanismos de control de flujo y congestión de TCP**  
+   - Ventana de congestión (slow start, congestion avoidance, fast retransmit, fast recovery).  
+   - Control de flujo basado en la ventana de recepción.  
+   - Algoritmos de ajuste de tasa (AIMD, TCP Reno, TCP Cubic).  
+
+**Nota final:** 1  
+
+Le agradezco por su participación y le deseo éxito en sus futuros proyectos.  
+Cierre del proceso de selección.
+=========================================
