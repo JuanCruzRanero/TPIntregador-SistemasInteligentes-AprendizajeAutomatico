@@ -78,3 +78,136 @@ En conclusión, te felicito por tu excelente desempeño en esta entrevista. Espe
 
 "Quiero expresar mi agradecimiento por haber participado en esta entrevista. Me alegra haber tenido la oportunidad de evaluar tus habilidades y conocimientos en el área de redes. Aunque no hay puesto disponible en este momento, te recomiendo que sigas desarrollando tus habilidades y que continues buscando oportunidades en el campo de la tecnología. ¡Buena suerte en tus futuras aventuras profesionales!"
 =========================================
+
+=========================================
+ÁREA EVALUADA: Redes | NIVEL: Junior
+DEVOLUCIÓN DEL EXAMINADOR:
+Durante la entrevista se planteó una pregunta sobre las diferencias fundamentales entre TCP y UDP, enfocándose en sus mecanismos de control de errores, de flujo, en ejemplos de aplicaciones y en el uso de números de puerto. El candidato no pudo proporcionar ninguna respuesta a esa pregunta ni a las subpreguntas relacionadas.  
+
+**Puntos evaluados:**
+
+- **Respuesta a la pregunta principal:** No se obtuvo respuesta alguna.  
+- **Conocimientos de protocolos de transporte:** No se pudo evaluar, ya que el candidato no ofreció información sobre TCP o UDP.  
+- **Comprensión de conceptos básicos:** No se pudo determinar, pues no se presentó ninguna explicación de los mecanismos de control de errores, de flujo o de numeración de puertos.  
+
+**Áreas a repasar:**
+
+1. **Fundamentos de TCP y UDP** – Confiabilidad, orden, control de flujo y errores.  
+2. **Aplicaciones típicas** – Ejemplos concretos donde cada protocolo es preferido y la justificación de esa elección.  
+3. **Números de puerto** – Cómo la capa de transporte utiliza los puertos para dirigir el tráfico a la aplicación correcta.  
+
+**Nota final:** 1  
+
+Esta puntuación refleja la ausencia de respuestas técnicas a las preguntas planteadas.  
+
+Agradecemos su participación y le deseamos éxito en sus futuras entrevistas.  
+El proceso de selección ha concluido.
+=========================================
+
+=========================================
+ÁREA EVALUADA: Base de Datos | NIVEL: Junior
+DEVOLUCIÓN DEL EXAMINADOR:
+**Feedback Final – Área de Base de Datos**
+
+**Puntos fuertes:**  
+- Reconociste correctamente los nombres de las primeras tres formas normales (1FN, 2FN y 3FN).  
+- Mencionaste la existencia de la 4FN, lo cual indica que tienes una visión general de la jerarquía de normalización.
+
+**Áreas de mejora:**  
+- **Definición precisa:** Necesitas describir qué exige cada forma normal (por ejemplo, 1FN exige que cada columna contenga valores atómicos y que no haya grupos repetitivos).  
+- **Ejemplos concretos:** Sería útil presentar una tabla real que viole cada forma normal y explicar por qué.  
+- **Solución de problemas:** Debes indicar cómo transformar la tabla para cumplir con la forma normal correspondiente (por ejemplo, dividir una columna con valores múltiples en una tabla separada).  
+- **Profundidad conceptual:** Explicar la relación entre dependencias funcionales, claves primarias y cómo estas afectan la normalización.
+
+**Nota final:** 2  
+Esta puntuación refleja que identificaste los nombres de las formas normales, pero faltó la explicación detallada y los ejemplos prácticos que se esperaban en la entrevista.
+
+Agradecemos tu participación en el proceso de selección y te deseamos éxito en tus futuros proyectos.  
+¡Hasta luego!
+=========================================
+
+=========================================
+ÁREA EVALUADA: Redes | NIVEL: Trainee
+DEVOLUCIÓN DEL EXAMINADOR:
+El candidato no respondió a las preguntas planteadas sobre TCP/UDP ni sobre los mecanismos de control de flujo y congestión de TCP.  
+En la evaluación técnica, el desempeño se considera insuficiente, ya que no se demostró conocimiento sobre los conceptos fundamentales de los protocolos de transporte ni sobre los mecanismos de control de flujo y congestión que garantizan la confiabilidad y eficiencia de la transmisión de datos.  
+
+**Conceptos a repasar:**
+
+1. **Diferencias entre TCP y UDP**  
+   - Confiabilidad y orden de entrega (TCP garantiza, UDP no).  
+   - Control de flujo y errores (TCP con ventanas deslizantes y retransmisiones; UDP sin control).  
+   - Uso de puertos y ejemplos de aplicaciones (HTTP/HTTPS, SMTP, FTP vs. DNS, VoIP, streaming).  
+
+2. **Mecanismos de control de flujo y congestión de TCP**  
+   - Ventana de congestión (slow start, congestion avoidance, fast retransmit, fast recovery).  
+   - Control de flujo basado en la ventana de recepción.  
+   - Algoritmos de ajuste de tasa (AIMD, TCP Reno, TCP Cubic).  
+
+**Nota final:** 1  
+
+Le agradezco por su participación y le deseo éxito en sus futuros proyectos.  
+Cierre del proceso de selección.
+=========================================
+
+=========================================
+ÁREA EVALUADA: Programacion | NIVEL: Trainee
+DEVOLUCIÓN DEL EXAMINADOR:
+El candidato demostró una comprensión sólida de los principios fundamentales de las estructuras de datos al explicar correctamente la diferencia entre pila y cola, así como ejemplos de uso típicos. Esa respuesta refleja una buena base conceptual y la capacidad de aplicar el conocimiento a situaciones prácticas.
+
+En la segunda parte, el candidato admitió no saber la complejidad temporal de las operaciones de pila y cola. Este punto indica una brecha en la familiaridad con la analítica de algoritmos y la eficiencia de las estructuras de datos, aspecto esencial para el diseño de software robusto y de alto rendimiento.
+
+**Aspectos positivos:**
+- Explicación clara y concisa de la diferencia entre pila y cola.
+- Identificación de casos de uso relevantes para cada estructura.
+- Comunicación efectiva y uso de ejemplos concretos.
+
+**Áreas de mejora:**
+- Repasar la complejidad temporal de operaciones básicas en estructuras de datos.
+- Practicar la justificación de la elección de una estructura sobre otra en función de requisitos de rendimiento.
+- Ampliar la exposición a estructuras de datos más avanzadas y sus análisis de rendimiento.
+
+**Nota final:** 6
+
+El proceso de selección ha concluido. Le agradecemos su participación y le deseamos éxito en sus futuros proyectos.
+=========================================
+
+=========================================
+ÁREA EVALUADA: Programacion | NIVEL: Trainee
+DEVOLUCIÓN DEL EXAMINADOR:
+Tu respuesta demuestra un buen dominio de los conceptos de complejidad en estructuras enlazadas.  
+
+**Puntos fuertes**  
+- Reconociste que, en una lista enlazada simple sin puntero a la cola, la inserción al final requiere recorrer toda la lista, por lo que es O(n).  
+- Identificaste correctamente que, al disponer de un puntero al último nodo (tail) en una lista doblemente enlazada, la eliminación del último elemento se vuelve O(1).  
+
+**Oportunidades de mejora**  
+- Al responder, sería ideal incluir una breve justificación que explique por qué el recorrido de la lista en el primer caso es lineal y cómo el puntero tail elimina la necesidad de recorrerla en el segundo caso.  
+- Practicar la expresión de estos razonamientos de forma concisa puede reforzar la claridad de tu comunicación técnica.
+
+**Nota final**  
+Basado en la precisión de tus respuestas y la comprensión demostrada, otorgo una calificación de **10** sobre 10.
+
+Gracias por tu participación en este proceso de selección. Te deseamos éxito en tus futuros proyectos y te deseamos lo mejor en tu trayectoria profesional.
+=========================================
+
+=========================================
+ÁREA EVALUADA: Redes | NIVEL: Trainee
+DEVOLUCIÓN DEL EXAMINADOR:
+El candidato no respondió a ninguna de las preguntas planteadas durante la entrevista.  
+En consecuencia, el desempeño técnico en el área de Redes se evalúa como insuficiente.  
+
+**Aspectos a repasar:**
+
+1. **Confiabilidad y orden de entrega** – Diferenciar claramente entre TCP (confiable, ordenado, con control de flujo y retransmisiones) y UDP (no confiable, no garantiza orden, sin control de flujo).  
+2. **Control de flujo en TCP** – Entender el mecanismo de ventana deslizante, el papel del campo “window size” en el encabezado TCP y cómo se ajusta dinámicamente según la capacidad del receptor y la congestión de la red.  
+3. **Aplicaciones típicas** – Reconocer ejemplos concretos donde se prefieren TCP (por ejemplo, HTTP, FTP, SMTP) y UDP (por ejemplo, VoIP, streaming en tiempo real, DNS) y justificar la elección basada en requisitos de confiabilidad y latencia.  
+4. **Fundamentos de subredes y enrutamiento** – Repasar la división de direcciones IP en red y host, el cálculo de bloques CIDR (por ejemplo, /30), y cómo los routers determinan el next‑hop mediante tablas estáticas o protocolos dinámicos como OSPF y BGP.  
+5. **Modelo OSI vs TCP/IP** – Conocer las capas involucradas, la función de los dispositivos (switches en capa 2, routers en capa 3) y la relación entre direcciones MAC e IP.  
+
+**Nota final:** 1/10  
+
+Esta evaluación se basa estrictamente en la ausencia de respuestas técnicas durante la entrevista.  
+
+Le agradecemos por su participación y le deseamos éxito en sus futuros proyectos.
+=========================================
