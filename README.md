@@ -1,4 +1,4 @@
-# TP Final - Sistemas Inteligentes - Aprendizaje Automático: Simulador de Entrevistas Técnicas.
+# TP Integrador - Sistemas Inteligentes - Aprendizaje Automático: Simulador de Entrevistas Técnicas.
 Trabajo Final de la materia Sistemas Inteligentes, mejorado con los conocimientos adquiridos en la asignatura Aprendizaje Automático, ambas dictadas en Universidad Nacional de Luján dentro de las carreras Licenciatura en Sistemas de Información y Analista Universitario en Ciencias de Datos, respectivamente.
 
 Alumno: Ranero, Juan Cruz.
