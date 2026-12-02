@@ -27,7 +27,7 @@ class MensajeUsuario(BaseModel):
 
 
 async def generar_audio_masculino(texto: str) -> bytes:
-    comunicador = edge_tts.Communicate(texto, "es-AR-TomasNeural", rate="+50%")
+    comunicador = edge_tts.Communicate(texto, "es-AR-TomasNeural", rate="+20%")
     audio_data = b""
     async for chunk in comunicador.stream():
         if chunk["type"] == "audio":
