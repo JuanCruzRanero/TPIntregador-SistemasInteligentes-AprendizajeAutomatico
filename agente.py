@@ -12,6 +12,7 @@ load_dotenv()
 SEPARADOR_BLOQUE = "========================================="
 MAX_SESIONES_POR_AREA = 2
 MAX_CHARS_MEMORIA = 1800
+ULTIMOS_MENSAJES_VENTANA = 6
 
 
 class EstadoEntrevista(TypedDict):
@@ -24,7 +25,9 @@ class EstadoEntrevista(TypedDict):
 llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.5)
 
 
-def _cargar_memoria_area(ruta_archivo: str, area_actual: str, max_sesiones: int = MAX_SESIONES_POR_AREA) -> str:
+def _cargar_memoria_area(
+    ruta_archivo: str, area_actual: str, max_sesiones: int = MAX_SESIONES_POR_AREA
+) -> str:
     if not os.path.exists(ruta_archivo):
         return "No hay registros de entrevistas previas. Esta es la primera sesión del candidato."
 
@@ -37,7 +40,10 @@ def _cargar_memoria_area(ruta_archivo: str, area_actual: str, max_sesiones: int 
     bloques_area = []
     for bloque in bloques_crudos:
         primera_linea = bloque.splitlines()[0].lower() if bloque.splitlines() else ""
-        if f"área evaluada: {area_norm}" in primera_linea or f"area evaluada: {area_norm}" in primera_linea:
+        if (
+            f"área evaluada: {area_norm}" in primera_linea
+            or f"area evaluada: {area_norm}" in primera_linea
+        ):
             bloques_area.append(bloque)
 
     if not bloques_area:
@@ -54,7 +60,63 @@ def _cargar_memoria_area(ruta_archivo: str, area_actual: str, max_sesiones: int 
     return texto_formateado
 
 
-def _guardar_cierre_entrevista(ruta_archivo: str, area: str, nivel: str, devolucion: str) -> None:
+def _extraer_foco_previo_area(memoria_filtrada: str, area_actual: str) -> str:
+    if not memoria_filtrada or "No hay entrevistas previas" in memoria_filtrada:
+        return (
+            f"Sin antecedentes previos en {area_actual}: enfocá la evaluación en los "
+            f"fundamentos y el nivel solicitado."
+        )
+
+    bloques = [
+        b.strip()
+        for b in memoria_filtrada.split(SEPARADOR_BLOQUE)
+        if b.strip()
+    ]
+    resumenes = []
+    for i, bloque in enumerate(bloques, start=1):
+        lineas = [ln.strip() for ln in bloque.splitlines() if ln.strip()]
+        encabezado = lineas[0] if lineas else f"Sesión {i}"
+        cuerpo = " ".join(lineas[1:])
+        cuerpo_corto = (cuerpo[:260] + "...") if len(cuerpo) > 260 else cuerpo
+        resumenes.append(f"- Registro {i} ({encabezado}): {cuerpo_corto}")
+
+    return (
+        "ANTECEDENTES CLAVE A PRIORIZAR EN ESTA ÁREA:\n"
+        + "\n".join(resumenes)
+        + "\nAcción esperada: retomá activamente algún concepto o debilidad de estas sesiones "
+        "previas para verificar evolución, recordándole brevemente el antecedente sin dar la respuesta."
+    )
+
+
+def _construir_memoria_trabajo(mensajes: list) -> tuple[str, list]:
+    """
+    Separa los turnos más antiguos en un resumen breve de memoria de trabajo
+    y conserva solo los últimos ULTIMOS_MENSAJES_VENTANA mensajes completos.
+    """
+    if len(mensajes) <= ULTIMOS_MENSAJES_VENTANA:
+        return "", mensajes
+
+    mensajes_antiguos = mensajes[:-ULTIMOS_MENSAJES_VENTANA]
+    mensajes_recientes = mensajes[-ULTIMOS_MENSAJES_VENTANA:]
+
+    extractos = []
+    for idx, msg in enumerate(mensajes_antiguos, start=1):
+        rol = "Candidato" if getattr(msg, "type", None) == "human" else "Entrevistador"
+        texto_limpio = " ".join(str(msg.content).split())
+        if len(texto_limpio) > 140:
+            texto_limpio = texto_limpio[:137] + "..."
+        extractos.append(f"- Turno {idx} ({rol}): {texto_limpio}")
+
+    resumen = (
+        "RESUMEN DE MEMORIA DE TRABAJO (TURNOS ANTERIORES DE ESTA SESIÓN):\n"
+        + "\n".join(extractos)
+    )
+    return resumen, mensajes_recientes
+
+
+def _guardar_cierre_entrevista(
+    ruta_archivo: str, area: str, nivel: str, devolucion: str
+) -> None:
     bloque = (
         f"\n{SEPARADOR_BLOQUE}\n"
         f"ÁREA EVALUADA: {area} | NIVEL: {nivel}\n"
@@ -71,10 +133,12 @@ def nodo_entrevistador(state: EstadoEntrevista):
     archivo_memoria = "memoria_entrevistas.txt"
 
     historial_largo_plazo = _cargar_memoria_area(archivo_memoria, area_elegida)
+    todos_los_mensajes = state.get("mensajes", [])
+    resumen_sesion, mensajes_ventana = _construir_memoria_trabajo(todos_los_mensajes)
 
     # Tomo el último mensaje del usuario (si existe) para consultar el RAG
     ultimo_mensaje_usuario = ""
-    for msg in reversed(state.get("mensajes", [])):
+    for msg in reversed(todos_los_mensajes):
         if getattr(msg, "type", None) == "human":
             ultimo_mensaje_usuario = str(msg.content)
             break
@@ -90,10 +154,12 @@ def nodo_entrevistador(state: EstadoEntrevista):
         if contexto_rag
         else ""
     )
+    bloque_memoria_trabajo = f"\n{resumen_sesion}\n" if resumen_sesion else ""
 
     if state.get("es_ultimo_turno", False):
         instrucciones = f"""Sos un entrevistador técnico. LA ENTREVISTA HA FINALIZADO POR TIEMPO.
         Tu única y última tarea es dar un feedback final sobre el desempeño del candidato en el área de {area_elegida}.
+        {bloque_memoria_trabajo}
         {bloque_rag}
         REGLAS ESTRICTAS DE DESPEDIDA:
 1. Evalúa detalladamente lo que respondió bien y los conceptos que debe repasar.
@@ -111,11 +177,17 @@ def nodo_entrevistador(state: EstadoEntrevista):
         else:
             regla_dificultad = "EXIGENCIA TRAINEE: Evaluá conceptos teóricos fundamentales, definiciones básicas y estructuras elementales de esta tecnología."
 
+        foco_pasado = _extraer_foco_previo_area(historial_largo_plazo, area_elegida)
+
         instrucciones = f"""Sos un entrevistador técnico experimentado y extremadamente estricto. 
         Hoy te toca evaluar a un candidato EXCLUSIVAMENTE para el área de: {area_elegida}.
+
+        ÉNFASIS EN ENTREVISTAS PASADAS:
+        {foco_pasado}
         
         HISTORIAL DE EXÁMENES PASADOS DEL CANDIDATO EN ESTA ÁREA:
         {historial_largo_plazo}
+        {bloque_memoria_trabajo}
         {bloque_rag}
         REGLA DE EVOLUCIÓN (AVANCES ENTRE SESIONES):
         Analizá el historial de exámenes pasados de esta misma área. Si ves que el candidato cometió errores en un tema anteriormente, volvé a preguntarle sobre ese concepto (recordándole que falló en eso en entrevistas pasadas) en esta sesión para evaluar si estudió y progresó. Nunca repitas exactamente las mismas preguntas de las sesiones anteriores. NUNCA menciones la nota que le diste en entrevistas pasadas. Solo preguntale sobre los conceptos que falló en el pasado y evaluá si mejoró. No des respuestas sobre respuestas pasadas, a lo sumo mencioná el concepto para recordarle que falló en eso antes.
@@ -138,11 +210,13 @@ def nodo_entrevistador(state: EstadoEntrevista):
         Responde a la última interacción del candidato y continúa la entrevista:
         """
 
-    mensajes_para_llm = [SystemMessage(content=instrucciones)] + state["mensajes"]
+    mensajes_para_llm = [SystemMessage(content=instrucciones)] + mensajes_ventana
     respuesta = llm.invoke(mensajes_para_llm)
 
     if state.get("es_ultimo_turno", False):
-        _guardar_cierre_entrevista(archivo_memoria, area_elegida, nivel, respuesta.content)
+        _guardar_cierre_entrevista(
+            archivo_memoria, area_elegida, nivel, respuesta.content
+        )
 
     return {"mensajes": [respuesta]}
 

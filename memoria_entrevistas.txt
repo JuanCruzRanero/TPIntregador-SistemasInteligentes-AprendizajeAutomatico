@@ -149,3 +149,65 @@ En la evaluación técnica, el desempeño se considera insuficiente, ya que no s
 Le agradezco por su participación y le deseo éxito en sus futuros proyectos.  
 Cierre del proceso de selección.
 =========================================
+
+=========================================
+ÁREA EVALUADA: Programacion | NIVEL: Trainee
+DEVOLUCIÓN DEL EXAMINADOR:
+El candidato demostró una comprensión sólida de los principios fundamentales de las estructuras de datos al explicar correctamente la diferencia entre pila y cola, así como ejemplos de uso típicos. Esa respuesta refleja una buena base conceptual y la capacidad de aplicar el conocimiento a situaciones prácticas.
+
+En la segunda parte, el candidato admitió no saber la complejidad temporal de las operaciones de pila y cola. Este punto indica una brecha en la familiaridad con la analítica de algoritmos y la eficiencia de las estructuras de datos, aspecto esencial para el diseño de software robusto y de alto rendimiento.
+
+**Aspectos positivos:**
+- Explicación clara y concisa de la diferencia entre pila y cola.
+- Identificación de casos de uso relevantes para cada estructura.
+- Comunicación efectiva y uso de ejemplos concretos.
+
+**Áreas de mejora:**
+- Repasar la complejidad temporal de operaciones básicas en estructuras de datos.
+- Practicar la justificación de la elección de una estructura sobre otra en función de requisitos de rendimiento.
+- Ampliar la exposición a estructuras de datos más avanzadas y sus análisis de rendimiento.
+
+**Nota final:** 6
+
+El proceso de selección ha concluido. Le agradecemos su participación y le deseamos éxito en sus futuros proyectos.
+=========================================
+
+=========================================
+ÁREA EVALUADA: Programacion | NIVEL: Trainee
+DEVOLUCIÓN DEL EXAMINADOR:
+Tu respuesta demuestra un buen dominio de los conceptos de complejidad en estructuras enlazadas.  
+
+**Puntos fuertes**  
+- Reconociste que, en una lista enlazada simple sin puntero a la cola, la inserción al final requiere recorrer toda la lista, por lo que es O(n).  
+- Identificaste correctamente que, al disponer de un puntero al último nodo (tail) en una lista doblemente enlazada, la eliminación del último elemento se vuelve O(1).  
+
+**Oportunidades de mejora**  
+- Al responder, sería ideal incluir una breve justificación que explique por qué el recorrido de la lista en el primer caso es lineal y cómo el puntero tail elimina la necesidad de recorrerla en el segundo caso.  
+- Practicar la expresión de estos razonamientos de forma concisa puede reforzar la claridad de tu comunicación técnica.
+
+**Nota final**  
+Basado en la precisión de tus respuestas y la comprensión demostrada, otorgo una calificación de **10** sobre 10.
+
+Gracias por tu participación en este proceso de selección. Te deseamos éxito en tus futuros proyectos y te deseamos lo mejor en tu trayectoria profesional.
+=========================================
+
+=========================================
+ÁREA EVALUADA: Redes | NIVEL: Trainee
+DEVOLUCIÓN DEL EXAMINADOR:
+El candidato no respondió a ninguna de las preguntas planteadas durante la entrevista.  
+En consecuencia, el desempeño técnico en el área de Redes se evalúa como insuficiente.  
+
+**Aspectos a repasar:**
+
+1. **Confiabilidad y orden de entrega** – Diferenciar claramente entre TCP (confiable, ordenado, con control de flujo y retransmisiones) y UDP (no confiable, no garantiza orden, sin control de flujo).  
+2. **Control de flujo en TCP** – Entender el mecanismo de ventana deslizante, el papel del campo “window size” en el encabezado TCP y cómo se ajusta dinámicamente según la capacidad del receptor y la congestión de la red.  
+3. **Aplicaciones típicas** – Reconocer ejemplos concretos donde se prefieren TCP (por ejemplo, HTTP, FTP, SMTP) y UDP (por ejemplo, VoIP, streaming en tiempo real, DNS) y justificar la elección basada en requisitos de confiabilidad y latencia.  
+4. **Fundamentos de subredes y enrutamiento** – Repasar la división de direcciones IP en red y host, el cálculo de bloques CIDR (por ejemplo, /30), y cómo los routers determinan el next‑hop mediante tablas estáticas o protocolos dinámicos como OSPF y BGP.  
+5. **Modelo OSI vs TCP/IP** – Conocer las capas involucradas, la función de los dispositivos (switches en capa 2, routers en capa 3) y la relación entre direcciones MAC e IP.  
+
+**Nota final:** 1/10  
+
+Esta evaluación se basa estrictamente en la ausencia de respuestas técnicas durante la entrevista.  
+
+Le agradecemos por su participación y le deseamos éxito en sus futuros proyectos.
+=========================================
